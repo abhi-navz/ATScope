@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { RotateCcw, FileDown } from 'lucide-react';
 import { Card, Button } from '../ui';
 import { ScoreOverview } from './ScoreOverview';
@@ -6,10 +7,25 @@ import { KeywordGaps } from './KeywordGaps';
 import { BulletRewrites } from './BulletRewrites';
 
 export function AnalysisResults({ analysis, fileName, onReset }) {
+  const [isDownloading, setIsDownloading] = useState(false);
+
   const {
     atsScore, jobMatchScore, summary, strengths, weaknesses,
     missingKeywords, missingSkills, improvements, bulletPointSuggestions,
   } = analysis;
+
+  const handleDownload = async () => {
+    setIsDownloading(true);
+    try {
+      // jsPDF pulls in html2canvas + dompurify (used only by jsPDF's HTML
+      // rendering feature, which we don't touch) — dynamic import keeps
+      // ~250KB out of the initial page load, fetched only on click.
+      const { downloadReport } = await import('../../utils/generateReport');
+      downloadReport(analysis, fileName);
+    } finally {
+      setIsDownloading(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -22,8 +38,9 @@ export function AnalysisResults({ analysis, fileName, onReset }) {
           <Button variant="outline" icon={RotateCcw} onClick={onReset}>
             Analyze another
           </Button>
-          {/* Wired up in Phase 6 */}
-          <Button icon={FileDown}>Download report</Button>
+          <Button icon={FileDown} isLoading={isDownloading} onClick={handleDownload}>
+            Download report
+          </Button>
         </div>
       </div>
 
