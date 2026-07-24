@@ -21,7 +21,7 @@ export function assertRequiredEnv() {
 
   if (missing.length > 0) {
     console.warn(
-      `⚠️  Missing environment variables: ${missing.join(', ')}. ` +
+      `  Missing environment variables: ${missing.join(', ')}. ` +
         'AI analysis features will fail until these are set in server/.env'
     );
   }
