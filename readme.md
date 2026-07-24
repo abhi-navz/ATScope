@@ -203,6 +203,9 @@ Returns
 
 ![Alt text](image.png)
 
+### Analyis Page
+![Alt text](image-3.png)
+
 ### Resume Analysis
 
 ![Alt text](image-1.png)
