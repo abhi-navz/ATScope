@@ -4,8 +4,8 @@ import axios from 'axios';
 // to the Express server; in prod, both are served from the same origin
 // or VITE_API_BASE_URL is set to the deployed backend's URL.
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
-  timeout: 60000, // AI analysis can take a while; upload is much faster
+  baseURL: import.meta.env.VITE_API_URL || "/api",
+  timeout: 60000,
 });
 
 /**
