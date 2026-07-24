@@ -1,12 +1,10 @@
 @import "tailwindcss";
 
-/*
- * Tailwind v4 config-as-CSS: design tokens live here instead of
- * tailwind.config.js. Anything defined in @theme becomes a utility
- * class automatically (e.g. --color-brand-600 -> bg-brand-600, text-brand-600).
- */
 @theme {
+  /* Body/UI text — highly legible for data-dense report content */
   --font-sans: "Inter", system-ui, sans-serif;
+  /* Headings/display — geometric, confident, distinct from the body face */
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
 
   --color-brand-50: #eff6ff;
   --color-brand-100: #dbeafe;
@@ -18,6 +16,15 @@
   --color-brand-700: #1d4ed8;
   --color-brand-800: #1e40af;
   --color-brand-900: #1e3a8a;
+
+  /* Semantic score bands — used consistently anywhere a score, status,
+     or keyword match is shown (ProgressCircle, Badge, score cards) */
+  --color-score-strong: #16a34a;
+  --color-score-strong-bg: #f0fdf4;
+  --color-score-moderate: #d97706;
+  --color-score-moderate-bg: #fffbeb;
+  --color-score-weak: #dc2626;
+  --color-score-weak-bg: #fef2f2;
 
   --animate-fade-in: fadeIn 0.5s ease-in-out;
   --animate-slide-up: slideUp 0.5s ease-out;
@@ -38,4 +45,8 @@ html {
 
 body {
   @apply bg-white text-slate-800 font-sans antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
 }
