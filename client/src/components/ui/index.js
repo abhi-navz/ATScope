@@ -6,3 +6,4 @@ export { Badge } from './Badge';
 export { ProgressCircle } from './ProgressCircle';
 export { LoadingSpinner } from './LoadingSpinner';
 export { Section } from './Section';
+export { Alert } from './Alert';

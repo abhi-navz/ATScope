@@ -1,10 +1,12 @@
 import { Router } from 'express';
 import healthRoutes from './health.routes.js';
+import resumeRoutes from './resume.routes.js';
+import analyzeRoutes from './analyze.routes.js';
 
 const router = Router();
 
 router.use('/health', healthRoutes);
-
-// resume.routes.js and analyze.routes.js will be added in Phase 3 & 4.
+router.use('/resume', resumeRoutes);
+router.use('/analyze', analyzeRoutes);
 
 export default router;
